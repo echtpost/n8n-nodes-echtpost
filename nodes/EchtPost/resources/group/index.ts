@@ -24,7 +24,8 @@ export const groupDescription: INodeProperties[] = [
 				name: 'Delete',
 				value: 'delete',
 				action: 'Delete a group',
-				description: 'Delete a group that has no contacts and is not used by a card',
+				description:
+					'Delete a group; its contacts stay. Fails while an automation still uses the group.',
 			},
 			{ name: 'Get', value: 'get', action: 'Get a group' },
 			{ name: 'Get Many', value: 'getAll', action: 'Get many groups' },

@@ -33,7 +33,7 @@ export class EchtPostApi implements ICredentialType {
 			typeOptions: { password: true },
 			required: true,
 			default: '',
-			hint: 'Create a key at https://my.echtpost.de/api_keys. A sandbox key (ep_test_…) sends no real cards.',
+			hint: 'Create a key at https://my.echtpost.de/account_settings/api_keys. A sandbox key (ep_test_…) sends no real cards.',
 		},
 		{
 			displayName: 'Base URL',

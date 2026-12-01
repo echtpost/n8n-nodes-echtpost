@@ -34,7 +34,7 @@ Restart n8n afterwards.
 
 Create an **EchtPost API** credential:
 
-1. Create an API key at <https://my.echtpost.de/api_keys>.
+1. Create an API key at <https://my.echtpost.de/account_settings/api_keys>.
 2. Paste it into **API Key**.
 3. Leave **Base URL** at `https://api.echtpost.de/v2`. Change it only to test against a
    non-production EchtPost instance. It has to start with `https://`; plain `http://` only works

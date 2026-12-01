@@ -14,7 +14,7 @@ interface ProblemDetails {
 }
 
 const INVALID_KEY_MESSAGE =
-	'Your EchtPost API key is invalid or was deleted. Create a new key at https://my.echtpost.de/api_keys.';
+	'Your EchtPost API key is invalid or was deleted. Create a new key at https://my.echtpost.de/account_settings/api_keys.';
 
 function parseProblem(body: unknown): ProblemDetails | undefined {
 	if (body && typeof body === 'object') return body as ProblemDetails;

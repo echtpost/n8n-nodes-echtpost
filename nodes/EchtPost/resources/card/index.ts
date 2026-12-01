@@ -141,8 +141,9 @@ export const cardDescription: INodeProperties[] = [
 				name: 'contentPs',
 				type: 'string',
 				default: '',
-				typeOptions: { maxLength: 40 },
-				description: 'One footer line, at most 40 characters',
+				typeOptions: { maxLength: 120 },
+				description:
+					'One footer line. How much fits depends on the font and its size, at most 120 characters.',
 			},
 			{
 				displayName: 'QR Code URL',
