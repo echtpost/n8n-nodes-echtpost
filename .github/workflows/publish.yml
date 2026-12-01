@@ -1,0 +1,42 @@
+# Publishes the package to npm when a version tag is pushed. n8n only accepts community nodes that
+# are published from GitHub Actions with an npm provenance statement.
+#
+# One-time setup on npmjs.com: package settings -> Trusted Publishers -> GitHub Actions, with
+# repository owner `echtpost`, repository `n8n-nodes-echtpost` and workflow `publish.yml`.
+# No npm token is stored in this repository.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # n8n-workflow pulls isolated-vm, which ships prebuilt binaries for Node 24 only.
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      # In GitHub Actions this lints, builds and publishes with provenance; it does not bump the version.
+      - name: Release
+        run: npm run release

@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-echtpost.echtPost",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://api.echtpost.de/v2/docs"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://api.echtpost.de/v2/docs"
+			}
+		]
+	}
+}
