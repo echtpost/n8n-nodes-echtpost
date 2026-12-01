@@ -77,14 +77,15 @@ describe('EchtPost API credential', () => {
 		},
 	);
 
-	it.each(['http://localhost:3100/v2', 'http://api.example.localhost:3100/v2', 'http://127.0.0.1/v2'])(
-		'accepts plain http for the local host %s',
-		async (baseUrl) => {
-			const sent = await credential.authenticate({ apiKey: 'ep_test_fake', baseUrl }, request);
+	it.each([
+		'http://localhost:3100/v2',
+		'http://api.example.localhost:3100/v2',
+		'http://127.0.0.1/v2',
+	])('accepts plain http for the local host %s', async (baseUrl) => {
+		const sent = await credential.authenticate({ apiKey: 'ep_test_fake', baseUrl }, request);
 
-			expect(sent.headers).toMatchObject({ 'X-Api-Key': 'ep_test_fake' });
-		},
-	);
+		expect(sent.headers).toMatchObject({ 'X-Api-Key': 'ep_test_fake' });
+	});
 
 	it('tests the key with GET /me on the base URL', () => {
 		expect(credential.test.request).toEqual({

@@ -37,7 +37,7 @@ describe('Errors', () => {
 		});
 
 		await expect(execute()).rejects.toThrow(
-			'Your EchtPost API key is invalid or was deleted. Create a new key at https://my.echtpost.de/api_keys.',
+			'Your EchtPost API key is invalid or was deleted. Create a new key at https://my.echtpost.de/account_settings/api_keys.',
 		);
 	});
 

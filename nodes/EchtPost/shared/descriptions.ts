@@ -103,7 +103,7 @@ export const fontFamilyField: INodeProperties = {
 	default: 'architects_daughter',
 	options: [
 		{ name: 'Architects Daughter', value: 'architects_daughter' },
-		{ name: 'Mynerve', value: 'mynerve', description: 'Only for accounts it is enabled for' },
+		{ name: 'Mynerve', value: 'mynerve' },
 		{ name: 'Reenie Beanie', value: 'reenie_beanie' },
 		{ name: 'Special Elite', value: 'special_elite' },
 	],
@@ -141,5 +141,6 @@ export const verticalTextField: INodeProperties = {
 	name: 'contentVertical',
 	type: 'string',
 	default: '',
-	description: 'Text printed vertically on the back side',
+	description:
+		'Text printed vertically on the back side. Your own text needs the vertical text upgrade of your account.',
 };
