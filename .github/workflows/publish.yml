@@ -3,7 +3,9 @@
 #
 # One-time setup on npmjs.com: package settings -> Trusted Publishers -> GitHub Actions, with
 # repository owner `echtpost`, repository `n8n-nodes-echtpost` and workflow `publish.yml`.
-# No npm token is stored in this repository.
+# Trusted Publishers can only be set up for a package that already exists, so the first release
+# authenticates with a short-lived granular token in the `NPM_TOKEN` secret. Remove the token
+# fallback and the secret once the Trusted Publisher is configured.
 
 name: Publish
 
@@ -30,6 +32,7 @@ jobs:
           # n8n-workflow pulls isolated-vm, which ships prebuilt binaries for Node 24 only.
           node-version: 24
           cache: npm
+          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: npm ci
@@ -40,3 +43,6 @@ jobs:
       # In GitHub Actions this lints, builds and publishes with provenance; it does not bump the version.
       - name: Release
         run: npm run release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
